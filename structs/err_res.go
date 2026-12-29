@@ -1,7 +1,7 @@
 package structs
 
-type errorResponse struct {
-	success bool              `json:"success"`
-	message string            `json:"message"`
-	errors  map[string]string `json:"errors"`
+type ErrorResponse struct {
+	Success bool              `json:"success"`
+	Message string            `json:"message"`
+	Errors  map[string]string `json:"errors"`
 }

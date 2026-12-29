@@ -1,6 +1,6 @@
 package structs
 
-type Userresponse struct {
+type UserResponse struct {
 	Id        uint   `json:"id"`
 	Name      string `json:"name"`
 	Username  string `json:"username"`
