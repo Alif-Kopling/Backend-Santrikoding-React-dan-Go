@@ -22,11 +22,21 @@ func Register(c *gin.Context) {
 		return
 	}
 
+	hashedPassword, err := helpers.HashPassword(req.Password)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, structs.ErrorResponse{
+			Success: false,
+			Message: "Failed to secure password",
+			Errors:  map[string]string{"Password": "Unable to hash password"},
+		})
+		return
+	}
+
 	user := models.User{
 		Name:     req.Name,
 		Username: req.Username,
 		Email:    req.Email,
-		Password: req.Password,
+		Password: hashedPassword,
 	}
 
 	if err := db.DB.Create(&user).Error; err != nil {
