@@ -3,6 +3,7 @@ package main
 import (
 	"project/backend-api/controllers"
 	"project/backend-api/db"
+	"project/backend-api/middleware"
 
 	"github.com/gin-gonic/gin"
 )
@@ -13,6 +14,7 @@ func main() {
 	router := gin.Default()
 	router.POST("/api/login", controllers.Login)
 	router.POST("/api/register", controllers.Register)
+	router.GET("/api/users", middleware.AuthMiddleware(), controllers.FindUsers)
 
 	router.GET("/", func(c *gin.Context) {
 
