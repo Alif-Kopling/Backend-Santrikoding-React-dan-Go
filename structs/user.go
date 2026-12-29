@@ -17,7 +17,7 @@ type UserCreateRequest struct {
 	Password string `json:"password"`
 }
 
-type UserupdateRequest struct {
+type UserUpdateRequest struct {
 	Name     string `json:"name"`
 	Username string `json:"username"`
 	Email    string `json:"email"`
